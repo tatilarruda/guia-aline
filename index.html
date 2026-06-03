@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Looks · Aline Arcoverde</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F3ED;--warm-white:#FDFAF6;
+  --gold:#C4954A;--gold-light:#E8C98A;
+  --brown:#5C3D2E;--brown-mid:#8B5E3C;
+  --taupe:#BEA89A;--soft-taupe:#E8DDD4;
+  --text:#2C1F14;--text-mid:#6B4E35;--text-light:#A08878;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--text);max-width:480px;margin:0 auto;}
+.cover{min-height:100vh;background:linear-gradient(160deg,var(--brown) 0%,#3D2314 60%,#1C0D05 100%);display:flex;flex-direction:column;justify-content:space-between;padding:48px 32px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(196,149,74,.18) 0%,transparent 70%);}
+.cv-brand{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);opacity:.8;}
+.cv-center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;position:relative;z-index:1;}
+.cv-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);}
+.cv-name{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;line-height:1.1;color:var(--cream);}
+.cv-name em{font-style:italic;color:var(--gold-light);}
+.cv-div{width:48px;height:1px;background:var(--gold);opacity:.6;}
+.cv-sub{font-size:12px;color:var(--taupe);letter-spacing:1.5px;text-transform:uppercase;font-weight:300;}
+.cv-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--gold-light);opacity:.85;line-height:1.5;}
+.cv-footer{font-size:10px;color:var(--taupe);opacity:.6;letter-spacing:1px;}
+.tab-bar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--soft-taupe);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:14px 18px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--text-light);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.section{display:none;padding:24px 16px 60px;animation:fadeIn .3s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec-eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--brown);margin-bottom:6px;line-height:1.2;}
+.sec-desc{font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--soft-taupe);}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.fb{padding:6px 12px;border-radius:100px;font-size:11px;cursor:pointer;border:1px solid var(--soft-taupe);background:var(--cream);color:var(--text-mid);font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;}
+.fb.active{background:var(--gold);color:#fff;border-color:var(--gold);}
+.looks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.look-card{cursor:pointer;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 6px rgba(92,61,46,.1);transition:transform .15s;}
+.look-card:active{transform:scale(.96);}
+.look-card.hidden{display:none;}
+.thumb-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.thumb-img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.energia-dot{position:absolute;bottom:5px;right:5px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.card-label{padding:6px 6px 7px;font-size:10px;color:var(--text-mid);line-height:1.3;}
+.lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(28,13,5,.94);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;}
+.lightbox.open{display:block;}
+.lb-inner{background:var(--warm-white);border-radius:20px;overflow:hidden;max-width:440px;margin:0 auto;position:relative;}
+.lb-close{position:absolute;top:12px;right:12px;z-index:10;width:32px;height:32px;border-radius:50%;background:rgba(28,13,5,.6);color:#fff;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.lb-img{width:100%;display:block;object-fit:contain;background:#1C0D05;max-height:72vh;}
+.lb-info{padding:18px;}
+.lb-energia{display:inline-block;padding:4px 12px;border-radius:100px;font-size:10px;color:#fff;font-weight:500;margin-bottom:10px;}
+.lb-nome{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--brown);margin-bottom:4px;}
+.lb-ocasiao{font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:10px;}
+.lb-desc{font-size:13.5px;color:var(--text-mid);line-height:1.7;margin-bottom:8px;}
+.lb-dica{font-size:13px;color:var(--text-light);line-height:1.6;font-style:italic;margin-bottom:16px;}
+.lb-cores-row{background:var(--cream);border-radius:12px;padding:12px 14px;}
+.lb-cores-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:10px;}
+.lb-cores-dots{display:flex;gap:8px;flex-wrap:wrap;}
+.cor-dot{width:28px;height:28px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18);flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cv-brand">Consultoria Autêntica · por Tati Larruda</div>
+  <div class="cv-center">
+    <div class="cv-label">Guia de Looks</div>
+    <div class="cv-name">Aline<br><em>Arcoverde</em></div>
+    <div class="cv-div"></div>
+    <div class="cv-sub">67 looks · Outono Suave</div>
+    <div class="cv-tagline">"Cada look, uma versão<br>de você com intenção."</div>
+  </div>
+  <div class="cv-footer">Consultoria Autêntica · 2026</div>
+</div>
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('corpo',this)">No Corpo</button>
+  <button class="tab-btn" onclick="showTab('flat',this)">Combinações</button>
+</nav>
+<section class="section active" id="corpo">
+  <div class="sec-eyebrow">Looks no Corpo</div>
+  <div class="sec-title">Você,<br>com intenção</div>
+  <div class="sec-desc">Looks fotografados durante o detox e as sessões de estilo. Toque em qualquer miniatura para ver a foto completa, a ocasião e sugestões de cores que combinam.</div>
+  <div class="filters"><button class="fb active" onclick="fil('b','all',this)">Todos (19)</button>
+<button class="fb" onclick="fil('b','leve',this)">🤍 Leve e Clássico (9)</button>
+<button class="fb" onclick="fil('b','pratico',this)">🌿 Prático com Estilo (1)</button>
+<button class="fb" onclick="fil('b','intencao',this)">✨ Com Intenção (9)</button>
+</div>
+  <div class="looks-grid" id="grid-b">
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-0')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_07.jpg" alt="Conjunto Botânico" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Conjunto Botânico</div>
+</div>
+<div id="lb-b-0" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-0'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_07.jpg" alt="Conjunto Botânico" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Conjunto Botânico</div>
+      <div class="lb-ocasiao">📍 Almoço · Passeio · Consultório casual</div>
+      <div class="lb-desc">Colete estampado com folhagens e calça pantalona risca de giz creme. Tom sobre tom que alonga e unifica.</div>
+      <div class="lb-dica">💡 Sandália nude dourada e colar longo dourado elevam o look.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#8B5E3C"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A8B5E"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-1')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_46.jpg" alt="Blazer Mostarda + Jeans Escuro" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Mostarda + Jeans Escuro</div>
+</div>
+<div id="lb-b-1" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-1'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_46.jpg" alt="Blazer Mostarda + Jeans Escuro" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Mostarda + Jeans Escuro</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório · Evento</div>
+      <div class="lb-desc">Blazer oversized mostarda sobre t-shirt preta e calça wide leg jeans escuro. Contraste alto na parte superior.</div>
+      <div class="lb-dica">💡 Scarpin caramelo ou nude para uma versão mais sofisticada.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#5C4033"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#E8C98A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-2')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_47.jpg" alt="Blazer Marrom + Top Nude + Jeans" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Marrom + Top Nude + Jeans</div>
+</div>
+<div id="lb-b-2" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-2'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_47.jpg" alt="Blazer Marrom + Top Nude + Jeans" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Marrom + Top Nude + Jeans</div>
+      <div class="lb-ocasiao">📍 Reunião · Apresentação · Consultório</div>
+      <div class="lb-desc">Blazer marrom lã com top nude canelado e calça wide leg jeans escuro. Clássico com autoridade.</div>
+      <div class="lb-dica">💡 O colar médio dourado envelhecido é perfeito aqui.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#E8C98A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-3')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_02.jpg" alt="Blazer Rose + Calça Creme" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Rose + Calça Creme</div>
+</div>
+<div id="lb-b-3" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-3'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_02.jpg" alt="Blazer Rose + Calça Creme" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Rose + Calça Creme</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Passeio</div>
+      <div class="lb-desc">Blazer rose/mauve com top nude canelado e pantalona creme risca de giz. Feminino e polido.</div>
+      <div class="lb-dica">💡 Sandália dourada nude ou scarpin caramelo.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#8B5E3C"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('b-4')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_02__1_.jpg" alt="Bomber Vinho + Calça Creme" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Bomber Vinho + Calça Creme</div>
+</div>
+<div id="lb-b-4" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-4'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_02__1_.jpg" alt="Bomber Vinho + Calça Creme" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Bomber Vinho + Calça Creme</div>
+      <div class="lb-ocasiao">📍 Dia corrido · Home office · Buscar filha</div>
+      <div class="lb-desc">Jaqueta bomber vinho com top nude e pantalona creme. Confortável mas com presença.</div>
+      <div class="lb-dica">💡 Tênis branco ou caramelo. Colar de contas quentes deixa o look mais intencional.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-5')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_02__2_.jpg" alt="Blazer Areia + Vestido Verde Poás" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Areia + Vestido Verde Poás</div>
+</div>
+<div id="lb-b-5" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-5'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_02__2_.jpg" alt="Blazer Areia + Vestido Verde Poás" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Areia + Vestido Verde Poás</div>
+      <div class="lb-ocasiao">📍 Almoço · Evento casual · Passeio</div>
+      <div class="lb-desc">Blazer linho areia sobre vestido midi verde musgo com poás brancos. Equilíbrio perfeito de cor.</div>
+      <div class="lb-dica">💡 Sandália nude ou scarpin caramelo. O verde já faz o look.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#6B7D4A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#8A9E6B"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-6')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_03.jpg" alt="Vestido Verde Plissado + Cinto + Scarpin" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Vestido Verde Plissado + Cinto + Scarpin</div>
+</div>
+<div id="lb-b-6" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-6'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_03.jpg" alt="Vestido Verde Plissado + Cinto + Scarpin" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Vestido Verde Plissado + Cinto + Scarpin</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório especial · Jantar</div>
+      <div class="lb-desc">Vestido midi verde musgo plissado com cinto trançado natural e scarpin terracota. Sofisticado e feminino.</div>
+      <div class="lb-dica">💡 Brinco médio dourado alongado. O look já é completo.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#B5532A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#6B7D4A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-7')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_03__1_.jpg" alt="Vestido Verde Poás + Cinto Bege + Scarpin Vermelho" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Vestido Verde Poás + Cinto Bege + Scarpin Vermelho</div>
+</div>
+<div id="lb-b-7" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-7'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_03__1_.jpg" alt="Vestido Verde Poás + Cinto Bege + Scarpin Vermelho" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Vestido Verde Poás + Cinto Bege + Scarpin Vermelho</div>
+      <div class="lb-ocasiao">📍 Evento · Jantar · Ocasião especial</div>
+      <div class="lb-desc">Vestido verde poás com cinto bege e scarpin vermelho. O vermelho é ponto focal — use com intenção.</div>
+      <div class="lb-dica">💡 Brinco pequeno dourado. O vermelho já faz barulho.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#6B7D4A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#8A9E6B"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-8')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_04.jpg" alt="Vestido Verde Poás Puro" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Vestido Verde Poás Puro</div>
+</div>
+<div id="lb-b-8" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-8'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_04.jpg" alt="Vestido Verde Poás Puro" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Vestido Verde Poás Puro</div>
+      <div class="lb-ocasiao">📍 Almoço · Passeio · Final de semana elegante</div>
+      <div class="lb-desc">Vestido verde poás sem acessórios extras. Simplicidade elegante — o vestido fala por si.</div>
+      <div class="lb-dica">💡 Sandália dourada nude ou scarpin caramelo. Brinco dourado médio.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#6B7D4A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#8A9E6B"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-9')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_04__1_.jpg" alt="Blazer Areia + Vestido Verde + Scarpin Vermelho" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Areia + Vestido Verde + Scarpin Vermelho</div>
+</div>
+<div id="lb-b-9" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-9'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_04__1_.jpg" alt="Blazer Areia + Vestido Verde + Scarpin Vermelho" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Areia + Vestido Verde + Scarpin Vermelho</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório · Evento</div>
+      <div class="lb-desc">Blazer linho areia sobre vestido verde poás com scarpin vermelho. Ousado com resultado sofisticado.</div>
+      <div class="lb-dica">💡 Brinco dourado pequeno. Vermelho + verde têm muito impacto.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#6B7D4A"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#8A9E6B"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-10')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_47__1_.jpg" alt="Blusa Floral + Calça Rose + Sandália Nude" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blusa Floral + Calça Rose + Sandália Nude</div>
+</div>
+<div id="lb-b-10" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-10'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_47__1_.jpg" alt="Blusa Floral + Calça Rose + Sandália Nude" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blusa Floral + Calça Rose + Sandália Nude</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Almoço · Passeio</div>
+      <div class="lb-desc">Blusa floral marrom/terra sobre calça wide leg rose/mauve e sandália dourada nude. Outono puro.</div>
+      <div class="lb-dica">💡 Sandália dourada baixa é ideal aqui. Brinco médio dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#D4956A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-11')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_48.jpg" alt="Blazer Pied-de-Poule + Calça Rose + Cinto Caramelo" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Pied-de-Poule + Calça Rose + Cinto Caramelo</div>
+</div>
+<div id="lb-b-11" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-11'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_48.jpg" alt="Blazer Pied-de-Poule + Calça Rose + Cinto Caramelo" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Pied-de-Poule + Calça Rose + Cinto Caramelo</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento profissional · Consultório</div>
+      <div class="lb-desc">Blazer xadrez pied-de-poule P&B com t-shirt branca, calça rose e cinto caramelo.</div>
+      <div class="lb-dica">💡 O cinto caramelo amarra tudo. Scarpin nude ou caramelo.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span><span class="cor-dot" style="background:#C4A882"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-12')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_48__1_.jpg" alt="Blazer Amarelo-Manteiga + Calça Chocolate" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Amarelo-Manteiga + Calça Chocolate</div>
+</div>
+<div id="lb-b-12" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-12'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_48__1_.jpg" alt="Blazer Amarelo-Manteiga + Calça Chocolate" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Amarelo-Manteiga + Calça Chocolate</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Passeio</div>
+      <div class="lb-desc">Cardigan/blazer amarelo-manteiga com top nude e calça risca de giz chocolate. Tons quentes de outono.</div>
+      <div class="lb-dica">💡 Scarpin bordô ou caramelo. Colar de contas quentes.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-13')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49.jpg" alt="Blazer Azul Claro + Calça Chocolate" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Azul Claro + Calça Chocolate</div>
+</div>
+<div id="lb-b-13" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-13'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49.jpg" alt="Blazer Azul Claro + Calça Chocolate" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Azul Claro + Calça Chocolate</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Passeio</div>
+      <div class="lb-desc">Blazer azul claro pastel com top nude e calça risca de giz chocolate. Frescor com elegância.</div>
+      <div class="lb-dica">💡 Scarpin bordô bloco âncora o look no tom quente.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-14')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49__1_.jpg" alt="Blusa Caramelo + Calça Chocolate + Scarpin Bordô" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blusa Caramelo + Calça Chocolate + Scarpin Bordô</div>
+</div>
+<div id="lb-b-14" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-14'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49__1_.jpg" alt="Blusa Caramelo + Calça Chocolate + Scarpin Bordô" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blusa Caramelo + Calça Chocolate + Scarpin Bordô</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório · Evento</div>
+      <div class="lb-desc">Blusa caramelo de seda com calça risca de giz chocolate, cinto dourado e scarpin bordô bloco. Tom sobre tom perfeito.</div>
+      <div class="lb-dica">💡 Brinco gota dourado. Um dos melhores looks do armário.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#B5532A"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#E8C98A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-15')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49__2_.jpg" alt="Blazer Azul Claro + Blusa Caramelo + Calça Chocolate" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Azul Claro + Blusa Caramelo + Calça Chocolate</div>
+</div>
+<div id="lb-b-15" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-15'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49__2_.jpg" alt="Blazer Azul Claro + Blusa Caramelo + Calça Chocolate" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Azul Claro + Blusa Caramelo + Calça Chocolate</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório especial</div>
+      <div class="lb-desc">Blazer azul claro sobre blusa caramelo com calça chocolate e scarpin bordô. Contraste elegante.</div>
+      <div class="lb-dica">💡 Azul e caramelo são dupla clássica do Outono. Colar dourado médio.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#B5532A"></span><span class="cor-dot" style="background:#E8C98A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-16')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49__3_.jpg" alt="Blusa Floral + Calça Chocolate + Sandália" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blusa Floral + Calça Chocolate + Sandália</div>
+</div>
+<div id="lb-b-16" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-16'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_49__3_.jpg" alt="Blusa Floral + Calça Chocolate + Sandália" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blusa Floral + Calça Chocolate + Sandália</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Almoço · Passeio</div>
+      <div class="lb-desc">Blusa floral marrom com calça risca de giz chocolate e sandália dourada. Tom sobre tom com movimento.</div>
+      <div class="lb-dica">💡 Sandália dourada nude. Brinco médio dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('b-17')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_50.jpg" alt="Blusa Floral + Calça Chocolate + Scarpin Bordô" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blusa Floral + Calça Chocolate + Scarpin Bordô</div>
+</div>
+<div id="lb-b-17" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-17'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_50.jpg" alt="Blusa Floral + Calça Chocolate + Scarpin Bordô" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blusa Floral + Calça Chocolate + Scarpin Bordô</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório · Evento casual</div>
+      <div class="lb-desc">Blusa floral marrom com calça risca de giz chocolate e scarpin bordô. Elevado e intencional.</div>
+      <div class="lb-dica">💡 Brinco gota dourado. O scarpin bordô transforma completamente o mood.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#B5532A"></span><span class="cor-dot" style="background:#9B6B4B"></span><span class="cor-dot" style="background:#C4A882"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('b-18')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__4_.jpg" alt="Conjunto Botânico — Variação" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Conjunto Botânico — Variação</div>
+</div>
+<div id="lb-b-18" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-b-18'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__4_.jpg" alt="Conjunto Botânico — Variação" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Conjunto Botânico — Variação</div>
+      <div class="lb-ocasiao">📍 Almoço · Passeio · Consultório casual</div>
+      <div class="lb-desc">Colete estampado com folhagens e pantalona creme — variação de pose. Elegância natural.</div>
+      <div class="lb-dica">💡 Sandália nude ou rasteira dourada. Colar longo fino dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#8B5E3C"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A8B5E"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</section>
+<section class="section" id="flat">
+  <div class="sec-eyebrow">Combinações do Armário</div>
+  <div class="sec-title">Seu armário,<br>organizado</div>
+  <div class="sec-desc">Montagens criadas com as peças do seu guarda-roupa. Toque em qualquer miniatura para ver a foto completa, os detalhes e outras cores do Outono Suave que combinam.</div>
+  <div class="filters"><button class="fb active" onclick="fil('f','all',this)">Todos (48)</button>
+<button class="fb" onclick="fil('f','leve',this)">🤍 Leve e Clássico (12)</button>
+<button class="fb" onclick="fil('f','pratico',this)">🌿 Prático com Estilo (7)</button>
+<button class="fb" onclick="fil('f','intencao',this)">✨ Com Intenção (24)</button>
+<button class="fb" onclick="fil('f','fds',this)">🌸 Fim de Semana (5)</button>
+</div>
+  <div class="looks-grid" id="grid-f">
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-0')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05.jpg" alt="Camisa Azul Marinho + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Camisa Azul Marinho + Saia Floral</div>
+</div>
+<div id="lb-f-0" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-0'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05.jpg" alt="Camisa Azul Marinho + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Camisa Azul Marinho + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Passeio · Final de semana · Almoço</div>
+      <div class="lb-desc">Camisa manga curta azul marinho com saia plissada floral fundo creme. Contraste alto e marcante.</div>
+      <div class="lb-dica">💡 Scarpin caramelo ou sandália nude. Colar dourado médio.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="fds" onclick="openLightbox('f-1')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05__1_.jpg" alt="Jaqueta Cargo Amarela + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#9B6B4B">🌸</span>
+  </div>
+  <div class="card-label">Jaqueta Cargo Amarela + Saia Floral</div>
+</div>
+<div id="lb-f-1" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-1'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05__1_.jpg" alt="Jaqueta Cargo Amarela + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#9B6B4B">🌸 Fim de Semana</div>
+      <div class="lb-nome">Jaqueta Cargo Amarela + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Final de semana · Passeio descontraído</div>
+      <div class="lb-desc">Jaqueta cargo amarela com saia plissada floral fundo creme. Look colorido com energia positiva.</div>
+      <div class="lb-dica">💡 Tênis caramelo ou branco Anacapri. Brinco pequeno dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-2')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05__2_.jpg" alt="Blusa Bordô Canelada + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blusa Bordô Canelada + Saia Floral</div>
+</div>
+<div id="lb-f-2" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-2'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05__2_.jpg" alt="Blusa Bordô Canelada + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blusa Bordô Canelada + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Evento · Jantar · Ocasião especial</div>
+      <div class="lb-desc">Blusa bordô canelada (sem botões) com saia plissada floral fundo creme. Contraste rico.</div>
+      <div class="lb-dica">💡 Sandália fina dourada. Brinco gota dourado médio.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="fds" onclick="openLightbox('f-3')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05__3_.jpg" alt="Camisa Jeans + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#9B6B4B">🌸</span>
+  </div>
+  <div class="card-label">Camisa Jeans + Saia Floral</div>
+</div>
+<div id="lb-f-3" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-3'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_05__3_.jpg" alt="Camisa Jeans + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#9B6B4B">🌸 Fim de Semana</div>
+      <div class="lb-nome">Camisa Jeans + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Final de semana · Passeio · Almoço casual</div>
+      <div class="lb-desc">Camisa jeans azul médio com saia plissada floral fundo creme. Mix descontraído com personalidade.</div>
+      <div class="lb-dica">💡 Tênis branco ou sandália caramelo. Colar de contas quentes.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="fds" onclick="openLightbox('f-4')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06.jpg" alt="Jaqueta Jeans Clara + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#9B6B4B">🌸</span>
+  </div>
+  <div class="card-label">Jaqueta Jeans Clara + Saia Floral</div>
+</div>
+<div id="lb-f-4" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-4'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06.jpg" alt="Jaqueta Jeans Clara + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#9B6B4B">🌸 Fim de Semana</div>
+      <div class="lb-nome">Jaqueta Jeans Clara + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Final de semana · Passeio · Evento casual</div>
+      <div class="lb-desc">Jaqueta jeans clara cropped com saia plissada floral. Look jovial com movimento.</div>
+      <div class="lb-dica">💡 Tênis branco. Brinco argola dourada média.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#8A9E6B"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-5')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__1_.jpg" alt="Blusa Preta Canelada + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blusa Preta Canelada + Saia Floral</div>
+</div>
+<div id="lb-f-5" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-5'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__1_.jpg" alt="Blusa Preta Canelada + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blusa Preta Canelada + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Jantar · Evento · Ocasião especial</div>
+      <div class="lb-desc">Blusa preta canelada ampla sobre saia plissada floral fundo creme. Contraste máximo e poderoso.</div>
+      <div class="lb-dica">💡 Sandália fina dourada. Brinco gota dourado médio.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-6')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__2_.jpg" alt="Blusa Bordô com Botões Dourados + Saia Floral" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blusa Bordô com Botões Dourados + Saia Floral</div>
+</div>
+<div id="lb-f-6" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-6'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__2_.jpg" alt="Blusa Bordô com Botões Dourados + Saia Floral" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blusa Bordô com Botões Dourados + Saia Floral</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial · Jantar</div>
+      <div class="lb-desc">Blusa bordô com botões dourados laterais com saia plissada floral. Editorial com força.</div>
+      <div class="lb-dica">💡 Brinco gota dourado. Sandália fina dourada.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-7')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__3_.jpg" alt="Suéter Off-White + Saia Arabesco P&B" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Suéter Off-White + Saia Arabesco P&B</div>
+</div>
+<div id="lb-f-7" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-7'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_16_06__3_.jpg" alt="Suéter Off-White + Saia Arabesco P&B" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Suéter Off-White + Saia Arabesco P&B</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Passeio · Consultório</div>
+      <div class="lb-desc">Suéter off-white texturizado Zara com saia midi arabesco preto e branco. Elegante e prático.</div>
+      <div class="lb-dica">💡 Scarpin ou loafer caramelo/nude. Brinco médio dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-8')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_17.jpg" alt="Blazer Manteiga + Top Nude + Calça Rose + Colar Contas" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Rose + Colar Contas</div>
+</div>
+<div id="lb-f-8" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-8'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_17.jpg" alt="Blazer Manteiga + Top Nude + Calça Rose + Colar Contas" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Rose + Colar Contas</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Almoço</div>
+      <div class="lb-desc">Blazer champanhe/manteiga com top nude canelado, calça wide rose e colar de contas terracota.</div>
+      <div class="lb-dica">💡 Sandália dourada nude ou loafer caramelo.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-9')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18.jpg" alt="Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa</div>
+</div>
+<div id="lb-f-9" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-9'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18.jpg" alt="Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório casual</div>
+      <div class="lb-desc">Parka bege Guess com top nude canelado, calça wide rose e scarpin turquesa. Colar trançado prateado.</div>
+      <div class="lb-dica">💡 O scarpin turquesa é o destaque — mantenha o resto neutro.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-10')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18__1_.jpg" alt="Parka Bege + Top Nude + Calça Creme + Colar Contas" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Parka Bege + Top Nude + Calça Creme + Colar Contas</div>
+</div>
+<div id="lb-f-10" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-10'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18__1_.jpg" alt="Parka Bege + Top Nude + Calça Creme + Colar Contas" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Parka Bege + Top Nude + Calça Creme + Colar Contas</div>
+      <div class="lb-ocasiao">📍 Dia corrido · Consultório · Passeio</div>
+      <div class="lb-desc">Parka bege Guess com top nude, calça pantalona creme risca de giz, cinto nude e colar de contas terracota.</div>
+      <div class="lb-dica">💡 Loafer nude ou tênis branco. O colar personaliza o look.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-11')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18__2_.jpg" alt="Blazer Safari Caqui + T-shirt Preta + Jeans Escuro" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Safari Caqui + T-shirt Preta + Jeans Escuro</div>
+</div>
+<div id="lb-f-11" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-11'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18__2_.jpg" alt="Blazer Safari Caqui + T-shirt Preta + Jeans Escuro" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Safari Caqui + T-shirt Preta + Jeans Escuro</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento · Consultório</div>
+      <div class="lb-desc">Blazer safari caqui com t-shirt preta canelada, calça wide leg jeans escuro e colar marinho/branco.</div>
+      <div class="lb-dica">💡 Scarpin caramelo. O colar marinho cria contraste interessante.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-12')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18__3_.jpg" alt="Blusa Creme Texturada + Calça Bordô + Brincos Coloridos" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blusa Creme Texturada + Calça Bordô + Brincos Coloridos</div>
+</div>
+<div id="lb-f-12" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-12'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_18__3_.jpg" alt="Blusa Creme Texturada + Calça Bordô + Brincos Coloridos" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blusa Creme Texturada + Calça Bordô + Brincos Coloridos</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Almoço</div>
+      <div class="lb-desc">Blusa creme texturada com botões de pérola, calça bordô com cinto cinza e brincos coloridos.</div>
+      <div class="lb-dica">💡 Scarpin caramelo ou nude. Os brincos são o detalhe que alegra.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-13')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_19.jpg" alt="Blazer Rose + Blusa Creme + Calça Bordô + Bolsa Mint" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Rose + Blusa Creme + Calça Bordô + Bolsa Mint</div>
+</div>
+<div id="lb-f-13" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-13'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_19.jpg" alt="Blazer Rose + Blusa Creme + Calça Bordô + Bolsa Mint" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Rose + Blusa Creme + Calça Bordô + Bolsa Mint</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento especial · Consultório</div>
+      <div class="lb-desc">Blazer rose/mauve (Hering) sobre blusa creme texturada, calça bordô, bolsa verde mint e broche.</div>
+      <div class="lb-dica">💡 Scarpin turquesa para surpresa elegante, ou caramelo para versão clássica.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#C4A882"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-14')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_19__2_.jpg" alt="Blazer Marrom Xadrez + Blusa Creme + Saia Plissada Nude" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Marrom Xadrez + Blusa Creme + Saia Plissada Nude</div>
+</div>
+<div id="lb-f-14" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-14'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_19__2_.jpg" alt="Blazer Marrom Xadrez + Blusa Creme + Saia Plissada Nude" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Marrom Xadrez + Blusa Creme + Saia Plissada Nude</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial · Ocasião elegante</div>
+      <div class="lb-desc">Blazer marrom xadrez Hering sobre blusa creme texturada, saia plissada nude e scarpin caramelo Arezzo.</div>
+      <div class="lb-dica">💡 Broche no lapel como na montagem. Um dos looks mais completos do armário.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-15')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20.jpg" alt="Blazer Mostarda + Vestido Xadrez Azul/Amarelo" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Mostarda + Vestido Xadrez Azul/Amarelo</div>
+</div>
+<div id="lb-f-15" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-15'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20.jpg" alt="Blazer Mostarda + Vestido Xadrez Azul/Amarelo" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Mostarda + Vestido Xadrez Azul/Amarelo</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento especial · Consultório</div>
+      <div class="lb-desc">Blazer mostarda oversized (Hering) com vestido xadrez azul, amarelo e branco e scarpin caramelo.</div>
+      <div class="lb-dica">💡 Brinco pequeno dourado. Broche no lapel como na montagem.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-16')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20__1_.jpg" alt="Blazer Azul Marinho + Vestido Poás + Scarpin Mostarda" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Azul Marinho + Vestido Poás + Scarpin Mostarda</div>
+</div>
+<div id="lb-f-16" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-16'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20__1_.jpg" alt="Blazer Azul Marinho + Vestido Poás + Scarpin Mostarda" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Azul Marinho + Vestido Poás + Scarpin Mostarda</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento · Consultório especial</div>
+      <div class="lb-desc">Blazer azul marinho com vestido transpassado azul escuro com poás coloridos e scarpin mostarda Zara.</div>
+      <div class="lb-dica">💡 Tom sobre tom no blazer e vestido — o scarpin mostarda é o elemento surpresa.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-17')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20__2_.jpg" alt="Blazer Areia + Vestido Xadrez Azul/Amarelo" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Areia + Vestido Xadrez Azul/Amarelo</div>
+</div>
+<div id="lb-f-17" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-17'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20__2_.jpg" alt="Blazer Areia + Vestido Xadrez Azul/Amarelo" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Areia + Vestido Xadrez Azul/Amarelo</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento · Consultório especial</div>
+      <div class="lb-desc">Blazer linho areia sobre vestido xadrez azul, amarelo e branco (etiqueta à mostra — é novo!). Criativo e sofisticado.</div>
+      <div class="lb-dica">💡 Scarpin caramelo como na montagem. Brinco gota dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="fds" onclick="openLightbox('f-18')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20__3_.jpg" alt="Bomber Vinho + Top Nude + Saia Plissada + Tênis Branco" loading="lazy" />
+    <span class="energia-dot" style="background:#9B6B4B">🌸</span>
+  </div>
+  <div class="card-label">Bomber Vinho + Top Nude + Saia Plissada + Tênis Branco</div>
+</div>
+<div id="lb-f-18" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-18'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_20__3_.jpg" alt="Bomber Vinho + Top Nude + Saia Plissada + Tênis Branco" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#9B6B4B">🌸 Fim de Semana</div>
+      <div class="lb-nome">Bomber Vinho + Top Nude + Saia Plissada + Tênis Branco</div>
+      <div class="lb-ocasiao">📍 Final de semana · Passeio · Lazer</div>
+      <div class="lb-desc">Bomber vinho com top nude, saia plissada nude e tênis branco Anacapri. Colar de contas quentes.</div>
+      <div class="lb-dica">💡 O colar de contas eleva o look casual. Êtnis branco perfeito.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="fds" onclick="openLightbox('f-19')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_21.jpg" alt="Bomber Vinho + Saia Plissada + Tênis Caramelo" loading="lazy" />
+    <span class="energia-dot" style="background:#9B6B4B">🌸</span>
+  </div>
+  <div class="card-label">Bomber Vinho + Saia Plissada + Tênis Caramelo</div>
+</div>
+<div id="lb-f-19" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-19'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_21.jpg" alt="Bomber Vinho + Saia Plissada + Tênis Caramelo" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#9B6B4B">🌸 Fim de Semana</div>
+      <div class="lb-nome">Bomber Vinho + Saia Plissada + Tênis Caramelo</div>
+      <div class="lb-ocasiao">📍 Final de semana · Passeio</div>
+      <div class="lb-desc">Bomber vinho com top nude, saia plissada nude e tênis caramelo Anacapri. Colar de contas quentes.</div>
+      <div class="lb-dica">💡 O caramelo aquece ainda mais o look. Colar de contas múltiplos.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#A0876E"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-20')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_48.jpg" alt="Blazer Marrom Xadrez + Blusa Creme + Calça Rose" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Marrom Xadrez + Blusa Creme + Calça Rose</div>
+</div>
+<div id="lb-f-20" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-20'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_48.jpg" alt="Blazer Marrom Xadrez + Blusa Creme + Calça Rose" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Marrom Xadrez + Blusa Creme + Calça Rose</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório especial</div>
+      <div class="lb-desc">Blazer marrom xadrez Hering com blusa creme texturada e calça wide rose/mauve.</div>
+      <div class="lb-dica">💡 Scarpin caramelo ou bordô. Broche colorido no lapel.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-21')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_49.jpg" alt="Blazer Mostarda + Vestido Xadrez — Close" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Mostarda + Vestido Xadrez — Close</div>
+</div>
+<div id="lb-f-21" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-21'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_49.jpg" alt="Blazer Mostarda + Vestido Xadrez — Close" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Mostarda + Vestido Xadrez — Close</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento especial</div>
+      <div class="lb-desc">Close no blazer mostarda oversized sobre vestido xadrez azul e amarelo. Detalhe do broche.</div>
+      <div class="lb-dica">💡 Scarpin caramelo. Brinco pequeno dourado ou broche no lapel.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-22')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_49__1_.jpg" alt="Blazer Safari Caqui + Vestido Poás + Scarpin Caramelo" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Safari Caqui + Vestido Poás + Scarpin Caramelo</div>
+</div>
+<div id="lb-f-22" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-22'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_49__1_.jpg" alt="Blazer Safari Caqui + Vestido Poás + Scarpin Caramelo" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Safari Caqui + Vestido Poás + Scarpin Caramelo</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião · Ocasião especial</div>
+      <div class="lb-desc">Blazer safari caqui com vestido transpassado azul escuro com poás coloridos e scarpin caramelo Schutz.</div>
+      <div class="lb-dica">💡 Brinco pequeno dourado. O contraste caqui + azul marinho é clássico.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-23')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_49__2_.jpg" alt="Bomber Vinho + Saia Plissada + Loafer Nude" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Bomber Vinho + Saia Plissada + Loafer Nude</div>
+</div>
+<div id="lb-f-23" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-23'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_49__2_.jpg" alt="Bomber Vinho + Saia Plissada + Loafer Nude" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Bomber Vinho + Saia Plissada + Loafer Nude</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Passeio · Almoço</div>
+      <div class="lb-desc">Bomber vinho com top nude, saia plissada nude e loafer nude Anacapri. Elegante e prático.</div>
+      <div class="lb-dica">💡 Loafer é a escolha mais clássica — eleva sem sacrificar o conforto.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-24')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_50.jpg" alt="Blazer Mostarda + Vestido Floral Azul/Laranja" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Mostarda + Vestido Floral Azul/Laranja</div>
+</div>
+<div id="lb-f-24" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-24'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_50.jpg" alt="Blazer Mostarda + Vestido Floral Azul/Laranja" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Mostarda + Vestido Floral Azul/Laranja</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial</div>
+      <div class="lb-desc">Blazer mostarda oversized sobre vestido floral azul com flores alaranjadas (Drezzcode). Scarpin caramelo Schutz.</div>
+      <div class="lb-dica">💡 Brinco pequeno dourado. O laranja do floral dialoga perfeitamente com o mostarda.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8C98A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-25')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_50__1_.jpg" alt="Blazer Rose + Vestido Floral Azul/Laranja" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Rose + Vestido Floral Azul/Laranja</div>
+</div>
+<div id="lb-f-25" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-25'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_50__1_.jpg" alt="Blazer Rose + Vestido Floral Azul/Laranja" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Rose + Vestido Floral Azul/Laranja</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial</div>
+      <div class="lb-desc">Blazer rose/mauve (Drezzcode) com vestido floral azul com flores alaranjadas. Feminino e sofisticado.</div>
+      <div class="lb-dica">💡 Scarpin caramelo. Brinco gota dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-26')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51.jpg" alt="Bomber Vinho + Top Nude + Colares Múltiplos — Close" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Bomber Vinho + Top Nude + Colares Múltiplos — Close</div>
+</div>
+<div id="lb-f-26" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-26'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51.jpg" alt="Bomber Vinho + Top Nude + Colares Múltiplos — Close" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Bomber Vinho + Top Nude + Colares Múltiplos — Close</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório</div>
+      <div class="lb-desc">Close nos colares de contas múltiplos com bomber vinho e top nude. Opções de sobreposição de colares.</div>
+      <div class="lb-dica">💡 Misture texturas: madeira, metal, pérola. A sobreposição é sofisticada.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#A0876E"></span><span class="cor-dot" style="background:#BEA89A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-27')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51__1_.jpg" alt="Blazer Mostarda + Vestido Floral — Close" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Mostarda + Vestido Floral — Close</div>
+</div>
+<div id="lb-f-27" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-27'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51__1_.jpg" alt="Blazer Mostarda + Vestido Floral — Close" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Mostarda + Vestido Floral — Close</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial</div>
+      <div class="lb-desc">Close no blazer mostarda sobre vestido floral azul/laranja. Detalhe da estampa e da combinação de cores.</div>
+      <div class="lb-dica">💡 Scarpin caramelo. O laranja e o mostarda criam harmonia quente.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8C98A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-28')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51__2_.jpg" alt="Blazer Rose + Vestido Floral — Close" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Rose + Vestido Floral — Close</div>
+</div>
+<div id="lb-f-28" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-28'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51__2_.jpg" alt="Blazer Rose + Vestido Floral — Close" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Rose + Vestido Floral — Close</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial</div>
+      <div class="lb-desc">Close no blazer rose/mauve (Drezzcode) sobre vestido floral azul com flores alaranjadas.</div>
+      <div class="lb-dica">💡 Scarpin caramelo ou bordô. Brinco gota dourado.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-29')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51__3_.jpg" alt="Blazer Marrom + Vestido Floral + Scarpin Bordô Arezzo" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Marrom + Vestido Floral + Scarpin Bordô Arezzo</div>
+</div>
+<div id="lb-f-29" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-29'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_51__3_.jpg" alt="Blazer Marrom + Vestido Floral + Scarpin Bordô Arezzo" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Marrom + Vestido Floral + Scarpin Bordô Arezzo</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião · Ocasião especial</div>
+      <div class="lb-desc">Blazer marrom liso com vestido floral azul/laranja (Drezzcode) e scarpin slingback bordô Arezzo.</div>
+      <div class="lb-dica">💡 Brinco gota dourado. O bordô e o laranja criam harmonia quente.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#B5532A"></span><span class="cor-dot" style="background:#C4A882"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-30')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52.jpg" alt="Blazer Marrom + Vestido Floral + Scarpin Marrom Suede" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Marrom + Vestido Floral + Scarpin Marrom Suede</div>
+</div>
+<div id="lb-f-30" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-30'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52.jpg" alt="Blazer Marrom + Vestido Floral + Scarpin Marrom Suede" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Marrom + Vestido Floral + Scarpin Marrom Suede</div>
+      <div class="lb-ocasiao">📍 Evento · Reunião especial</div>
+      <div class="lb-desc">Blazer marrom liso com vestido floral azul/laranja e scarpin slingback marrom suede escuro.</div>
+      <div class="lb-dica">💡 Tom sobre tom no calçado cria silhueta alongada e elegante.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#5C3D2E"></span><span class="cor-dot" style="background:#2C4A60"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#C4A882"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-31')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52__1_.jpg" alt="Blazer Manteiga + Top Nude + Calça Vinho" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Vinho</div>
+</div>
+<div id="lb-f-31" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-31'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52__1_.jpg" alt="Blazer Manteiga + Top Nude + Calça Vinho" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Vinho</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório especial · Evento</div>
+      <div class="lb-desc">Blazer champanhe/manteiga (DB) com top nude canelado e calça wide vinho/bordô. Contraste elegante.</div>
+      <div class="lb-dica">💡 Scarpin nude ou caramelo. Colar de contas terracota como toque quente.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-32')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52__2_.jpg" alt="Blazer Manteiga + Top Nude + Calça Creme Risca de Giz" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Creme Risca de Giz</div>
+</div>
+<div id="lb-f-32" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-32'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52__2_.jpg" alt="Blazer Manteiga + Top Nude + Calça Creme Risca de Giz" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Creme Risca de Giz</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Almoço</div>
+      <div class="lb-desc">Blazer champanhe/manteiga (DB) com top nude e calça pantalona creme risca de giz. Look luminoso.</div>
+      <div class="lb-dica">💡 Loafer nude ou sandália dourada. Colar de contas quentes.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-33')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52__3_.jpg" alt="Blazer Manteiga + Top Nude + Calça Chocolate" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Chocolate</div>
+</div>
+<div id="lb-f-33" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-33'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_52__3_.jpg" alt="Blazer Manteiga + Top Nude + Calça Chocolate" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Chocolate</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Passeio</div>
+      <div class="lb-desc">Blazer champanhe/manteiga (DB) com top nude e calça risca de giz chocolate. Quente e polido.</div>
+      <div class="lb-dica">💡 Scarpin bordô ou caramelo. Colar de contas terracota.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-34')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_53.jpg" alt="Blazer Manteiga + Top Nude + Calça Chocolate + Colar Terracota" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Chocolate + Colar Terracota</div>
+</div>
+<div id="lb-f-34" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-34'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_17_53.jpg" alt="Blazer Manteiga + Top Nude + Calça Chocolate + Colar Terracota" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Chocolate + Colar Terracota</div>
+      <div class="lb-ocasiao">📍 Consultório · Dia a dia</div>
+      <div class="lb-desc">Blazer manteiga (DB) com top nude, calça chocolate e colar de contas terracota/metálico. Look completo.</div>
+      <div class="lb-dica">💡 Scarpin bordô ou caramelo. O colar é o que personaliza.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-35')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_19.jpg" alt="Blazer Manteiga + Top Nude + Calça Vinho (Versão Clean)" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Vinho (Versão Clean)</div>
+</div>
+<div id="lb-f-35" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-35'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_19.jpg" alt="Blazer Manteiga + Top Nude + Calça Vinho (Versão Clean)" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Vinho (Versão Clean)</div>
+      <div class="lb-ocasiao">📍 Reunião · Consultório especial</div>
+      <div class="lb-desc">Blazer manteiga (DB) com top nude e calça vinho liso — versão sem acessórios, mais clean.</div>
+      <div class="lb-dica">💡 Scarpin nude. Deixe o contraste falar por si.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-36')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_20.jpg" alt="Blazer Manteiga + Top Nude + Calça Vinho (Com Detalhe)" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Vinho (Com Detalhe)</div>
+</div>
+<div id="lb-f-36" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-36'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_20.jpg" alt="Blazer Manteiga + Top Nude + Calça Vinho (Com Detalhe)" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Vinho (Com Detalhe)</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento</div>
+      <div class="lb-desc">Blazer manteiga (DB) com top nude, calça vinho e detalhe de cinto no look.</div>
+      <div class="lb-dica">💡 Scarpin nude ou caramelo. Colar de contas terracota.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-37')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_20__1_.jpg" alt="Blazer Manteiga + Top Nude + Calça Rose" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Rose</div>
+</div>
+<div id="lb-f-37" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-37'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_20__1_.jpg" alt="Blazer Manteiga + Top Nude + Calça Rose" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Rose</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Almoço</div>
+      <div class="lb-desc">Blazer manteiga (DB) com top nude e calça wide rose/pink. Tom sobre tom suave e feminino.</div>
+      <div class="lb-dica">💡 Sandália nude ou loafer caramelo. Colar de contas quentes.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-38')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_20__2_.jpg" alt="Blazer Manteiga + Top Nude + Calça Chocolate + Colar Prateado" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Chocolate + Colar Prateado</div>
+</div>
+<div id="lb-f-38" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-38'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_20__2_.jpg" alt="Blazer Manteiga + Top Nude + Calça Chocolate + Colar Prateado" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Chocolate + Colar Prateado</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório</div>
+      <div class="lb-desc">Blazer manteiga (DB) com top nude, calça risca de giz chocolate e colar trançado prateado.</div>
+      <div class="lb-dica">💡 Scarpin bordô ou caramelo. O colar prateado cria contraste interessante.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-39')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_21.jpg" alt="Blazer Manteiga + Top Nude + Calça Rose + Colar Trançado" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blazer Manteiga + Top Nude + Calça Rose + Colar Trançado</div>
+</div>
+<div id="lb-f-39" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-39'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_21.jpg" alt="Blazer Manteiga + Top Nude + Calça Rose + Colar Trançado" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blazer Manteiga + Top Nude + Calça Rose + Colar Trançado</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório</div>
+      <div class="lb-desc">Blazer manteiga (DB) com top nude canelado, calça wide rose suave e colar trançado prateado.</div>
+      <div class="lb-dica">💡 Sandália nude ou loafer. O colar prateado funciona bem com a paleta quente.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-40')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_21__1_.jpg" alt="Parka Bege + Top Nude + Calça Rose Suave" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Parka Bege + Top Nude + Calça Rose Suave</div>
+</div>
+<div id="lb-f-40" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-40'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_21__1_.jpg" alt="Parka Bege + Top Nude + Calça Rose Suave" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Parka Bege + Top Nude + Calça Rose Suave</div>
+      <div class="lb-ocasiao">📍 Dia corrido · Home office · Casual</div>
+      <div class="lb-desc">Parka bege Guess com top nude canelado e calça wide rose suave — versão monocromática quente.</div>
+      <div class="lb-dica">💡 Sandália ou loafer nude. Colar leve para não pesar.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#A0876E"></span><span class="cor-dot" style="background:#D4956A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-41')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_21__2_.jpg" alt="Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa</div>
+</div>
+<div id="lb-f-41" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-41'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_21__2_.jpg" alt="Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Parka Bege + Top Nude + Calça Rose + Scarpin Turquesa</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório</div>
+      <div class="lb-desc">Parka bege com top nude, calça rose e scarpin turquesa. Colar trançado prateado.</div>
+      <div class="lb-dica">💡 O turquesa é o toque surpresa que eleva. Mantenha o resto neutro.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-42')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22.jpg" alt="Parka Bege + Top Nude + Calça Chocolate + Cinto Rose" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Parka Bege + Top Nude + Calça Chocolate + Cinto Rose</div>
+</div>
+<div id="lb-f-42" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-42'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22.jpg" alt="Parka Bege + Top Nude + Calça Chocolate + Cinto Rose" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Parka Bege + Top Nude + Calça Chocolate + Cinto Rose</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório</div>
+      <div class="lb-desc">Parka bege com top nude, calça risca de giz chocolate, cinto rose e brincos dourados.</div>
+      <div class="lb-dica">💡 O cinto rose cria um ponto de cor quente. Loafer ou scarpin caramelo.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#D4956A"></span><span class="cor-dot" style="background:#C4954A"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="pratico" onclick="openLightbox('f-43')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22__1_.jpg" alt="Parka Bege + Top Nude + Calça Chocolate + Broche Dourado" loading="lazy" />
+    <span class="energia-dot" style="background:#7A8B5E">🌿</span>
+  </div>
+  <div class="card-label">Parka Bege + Top Nude + Calça Chocolate + Broche Dourado</div>
+</div>
+<div id="lb-f-43" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-43'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22__1_.jpg" alt="Parka Bege + Top Nude + Calça Chocolate + Broche Dourado" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#7A8B5E">🌿 Prático com Estilo</div>
+      <div class="lb-nome">Parka Bege + Top Nude + Calça Chocolate + Broche Dourado</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório</div>
+      <div class="lb-desc">Parka bege com top nude, calça risca de giz chocolate e broche dourado floral. Scarpin turquesa.</div>
+      <div class="lb-dica">💡 O broche e o scarpin turquesa dão vida ao look neutro.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#7B5E4A"></span><span class="cor-dot" style="background:#C4954A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#3A5C5E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-44')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22__2_.jpg" alt="Blazer Safari Caqui + T-shirt Preta + Jeans — Close" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Safari Caqui + T-shirt Preta + Jeans — Close</div>
+</div>
+<div id="lb-f-44" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-44'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22__2_.jpg" alt="Blazer Safari Caqui + T-shirt Preta + Jeans — Close" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Safari Caqui + T-shirt Preta + Jeans — Close</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento casual · Consultório</div>
+      <div class="lb-desc">Close no blazer safari caqui sobre t-shirt preta canelada e calça wide leg jeans escuro.</div>
+      <div class="lb-dica">💡 Scarpin caramelo para feminilizar. Colar dourado médio.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#2C1F14"></span><span class="cor-dot" style="background:#E8C98A"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="leve" onclick="openLightbox('f-45')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22__3_.jpg" alt="Blusa Creme + Calça Bordô + Brincos — Variação" loading="lazy" />
+    <span class="energia-dot" style="background:#BEA89A">🤍</span>
+  </div>
+  <div class="card-label">Blusa Creme + Calça Bordô + Brincos — Variação</div>
+</div>
+<div id="lb-f-45" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-45'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_22__3_.jpg" alt="Blusa Creme + Calça Bordô + Brincos — Variação" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#BEA89A">🤍 Leve e Clássico</div>
+      <div class="lb-nome">Blusa Creme + Calça Bordô + Brincos — Variação</div>
+      <div class="lb-ocasiao">📍 Dia a dia · Consultório · Almoço</div>
+      <div class="lb-desc">Blusa creme texturada com calça bordô, brincos coloridos e cinto cinza. Variação do look anterior.</div>
+      <div class="lb-dica">💡 Scarpin caramelo ou nude. Os brincos alegram sem exagerar.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#A0876E"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-46')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_23.jpg" alt="Blazer Rose + Blusa Creme + Calça Bordô + Broche" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Rose + Blusa Creme + Calça Bordô + Broche</div>
+</div>
+<div id="lb-f-46" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-46'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_23.jpg" alt="Blazer Rose + Blusa Creme + Calça Bordô + Broche" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Rose + Blusa Creme + Calça Bordô + Broche</div>
+      <div class="lb-ocasiao">📍 Reunião · Evento especial</div>
+      <div class="lb-desc">Blazer rose/mauve (Hering) sobre blusa creme texturada, calça bordô e broche colorido no lapel.</div>
+      <div class="lb-dica">💡 Scarpin turquesa para ousadia elegante, ou caramelo para versão mais clássica.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#C4A882"></span><span class="cor-dot" style="background:#9B6B4B"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="look-card" data-energia="intencao" onclick="openLightbox('f-47')">
+  <div class="thumb-wrap">
+    <img class="thumb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_23__1_.jpg" alt="Blazer Rose + Blusa Creme + Calça Bordô + Scarpin Turquesa" loading="lazy" />
+    <span class="energia-dot" style="background:#C4954A">✨</span>
+  </div>
+  <div class="card-label">Blazer Rose + Blusa Creme + Calça Bordô + Scarpin Turquesa</div>
+</div>
+<div id="lb-f-47" class="lightbox" onclick="closeLightbox(this)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox(document.getElementById('lb-f-47'))">✕</button>
+    <img class="lb-img" src="imgs/WhatsApp_Image_2026-05-28_at_14_18_23__1_.jpg" alt="Blazer Rose + Blusa Creme + Calça Bordô + Scarpin Turquesa" />
+    <div class="lb-info">
+      <div class="lb-energia" style="background:#C4954A">✨ Com Intenção</div>
+      <div class="lb-nome">Blazer Rose + Blusa Creme + Calça Bordô + Scarpin Turquesa</div>
+      <div class="lb-ocasiao">📍 Evento · Ocasião especial</div>
+      <div class="lb-desc">Blazer rose/mauve sobre blusa creme texturada, calça bordô e scarpin turquesa suede. Ousado com classe.</div>
+      <div class="lb-dica">💡 Broche colorido como na montagem. O turquesa surpreende de forma positiva.</div>
+      <div class="lb-cores-row">
+        <span class="lb-cores-label">Outras cores que combinam</span>
+        <div class="lb-cores-dots"><span class="cor-dot" style="background:#BEA89A"></span><span class="cor-dot" style="background:#E8D5BE"></span><span class="cor-dot" style="background:#7A2C2C"></span><span class="cor-dot" style="background:#3A5C5E"></span><span class="cor-dot" style="background:#C4A882"></span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</section>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function fil(section,energia,btn){
+  const grid=document.getElementById('grid-'+section);
+  grid.querySelectorAll('.look-card').forEach(c=>{
+    c.classList.toggle('hidden',energia!=='all'&&c.dataset.energia!==energia);
+  });
+  grid.closest('.section').querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function openLightbox(id){
+  const lb=document.getElementById('lb-'+id);
+  if(lb){lb.classList.add('open');document.body.style.overflow='hidden';lb.scrollTop=0;}
+}
+function closeLightbox(el){
+  el.classList.remove('open');
+  document.body.style.overflow='';
+}
+</script>
+</body>
+</html>
